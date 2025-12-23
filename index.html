@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eurasia Sportakademie Case Study | Darrell Wells</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            padding: 60px 0 40px;
+            border-bottom: 3px solid #ff0000;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #ff0000;
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            padding: 30px;
+            background: #ff0000;
+            color: #000;
+        }
+
+        .meta-item {
+            font-weight: 700;
+        }
+
+        .meta-item span {
+            display: block;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            background: #ff0000;
+        }
+
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 700;
+            margin: 40px 0 20px;
+            text-transform: uppercase;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .card {
+            background: #111;
+            padding: 30px;
+            border-left: 4px solid #ff0000;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateX(10px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #ff0000;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        ul li::before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: #ff0000;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .link-box {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 10px 10px 10px 0;
+            transition: all 0.3s ease;
+            border: 3px solid #fff;
+        }
+
+        .link-box:hover {
+            background: #ff0000;
+            color: #fff;
+            border-color: #ff0000;
+        }
+
+        .highlight {
+            background: #ff0000;
+            color: #000;
+            padding: 40px;
+            margin: 40px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .result-item {
+            background: #1a1a1a;
+            padding: 25px;
+            text-align: center;
+            border-top: 4px solid #ff0000;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            background: #ff0000;
+            color: #000;
+        }
+
+        footer h2 {
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        footer h2::before {
+            background: #000;
+        }
+
+        .divider {
+            width: 100%;
+            height: 3px;
+            background: #ff0000;
+            margin: 40px 0;
+        }
+
+        @media (max-width: 768px) {
+            h2::before {
+                left: -20px;
+                width: 10px;
+                height: 10px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+        }
+
+        .geometric-accent {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            border: 3px solid #ff0000;
+            top: 20%;
+            right: -100px;
+            transform: rotate(45deg);
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .architecture {
+            background: #0a0a0a;
+            padding: 30px;
+            border: 2px solid #333;
+            margin: 40px 0;
+        }
+
+        .architecture ul {
+            columns: 2;
+        }
+
+        @media (max-width: 768px) {
+            .architecture ul {
+                columns: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="geometric-accent"></div>
+    
+    <header>
+        <div class="container">
+            <h1>Case Study<br>Eurasia Sportakademie e.V.</h1>
+            <p style="font-size: 1.3rem; margin-top: 20px;">Digital Operations & Automation System</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="meta">
+            <div class="meta-item">
+                CLIENT
+                <span>Eurasia Sportakademie e.V. (Berlin)</span>
+            </div>
+            <div class="meta-item">
+                INDUSTRY
+                <span>Martial Arts / Combat Sports</span>
+            </div>
+            <div class="meta-item">
+                ROLE
+                <span>AI Systems Architect & Marketing Infrastructure Lead</span>
+            </div>
+            <div class="meta-item">
+                TIMELINE
+                <span>Rapid Build (Live MVP + Production Demos)</span>
+            </div>
+        </div>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>Eurasia Sportakademie needed a modern, scalable operating system to replace manual front-desk work, fragmented tools, and outdated member workflows.</p>
+            
+            <div class="highlight">
+                The goal was simple: Reduce admin workload • Improve member experience • Create a system the gym could grow into — not outgrow
+            </div>
+
+            <p>The solution was a full-stack digital operations setup, covering website, internal app, member check-in, and a 24/7 virtual receptionist.</p>
+        </section>
+
+        <section>
+            <h2>What Was Built</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>1. Conversion-Focused Website</h3>
+                    <p>A modern, mobile-first website designed to clearly communicate the academy's value and guide visitors toward action.</p>
+                    <a href="https://eurasiasportakademie.de" target="_blank" class="link-box">View Live Site</a>
+                    <div class="divider"></div>
+                    <strong>Key Features</strong>
+                    <ul>
+                        <li>Clean structure & clear hierarchy</li>
+                        <li>Fast load times</li>
+                        <li>Built for future lead capture and booking integrations</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>2. Internal Operations App</h3>
+                    <p>A custom web app for managing day-to-day gym operations.</p>
+                    <div class="divider"></div>
+                    <strong>What It Handles</strong>
+                    <ul>
+                        <li>Members</li>
+                        <li>Staff</li>
+                        <li>Classes</li>
+                        <li>Attendance</li>
+                        <li>Billing</li>
+                        <li>Admin settings</li>
+                    </ul>
+                    <p>The app centralizes everything that was previously scattered across messages, spreadsheets, and memory.</p>
+                </div>
+
+                <div class="card">
+                    <h3>3. Member Check-In System</h3>
+                    <p>A simple, reliable check-in flow designed for iPad or phone use at the gym entrance.</p>
+                    <a href="https://app-d7d696fd-421f-43e2-9832-01b3f2138e33.base44.app/CheckIn" target="_blank" class="link-box">View Demo</a>
+                    <div class="divider"></div>
+                    <strong>How It Works</strong>
+                    <ul>
+                        <li>Members scan a QR code or ID</li>
+                        <li>Attendance is logged instantly</li>
+                        <li>Data syncs to the backend for visibility and tracking</li>
+                    </ul>
+                    <p>No paper lists. No guesswork. No bottlenecks.</p>
+                </div>
+
+                <div class="card">
+                    <h3>4. 24/7 Virtual Receptionist</h3>
+                    <p>A voice assistant that answers calls, handles common questions, and routes leads — even when the gym is closed.</p>
+                    <a href="https://vapi.ai/?demo=true&shareKey=1be2c68e-e024-4b07-9f6c-fec654526cea&assistantId=d151a0d7-a13a-4dbe-9897-0cf938493c00" target="_blank" class="link-box">Try Voice Demo</a>
+                    <div class="divider"></div>
+                    <strong>Capabilities</strong>
+                    <ul>
+                        <li>Answers calls instantly</li>
+                        <li>Provides class & membership info</li>
+                        <li>Collects caller details</li>
+                        <li>Can be connected to calendars, CRM, and notifications</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>System Architecture</h2>
+            <div class="architecture">
+                <ul>
+                    <li><strong>Frontend:</strong> Modern website + internal app UI</li>
+                    <li><strong>Backend:</strong> Centralized operations logic (members, billing, attendance)</li>
+                    <li><strong>Automation-Ready:</strong> Designed to connect with calendars, notifications, and payments</li>
+                    <li><strong>Scalable:</strong> Built so features can be added without rebuilding from scratch</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Results & Impact</h2>
+            <div class="results">
+                <div class="result-item">
+                    <strong>Reduced front-desk dependency</strong>
+                </div>
+                <div class="result-item">
+                    <strong>Clear operational visibility for staff</strong>
+                </div>
+                <div class="result-item">
+                    <strong>Faster member check-ins</strong>
+                </div>
+                <div class="result-item">
+                    <strong>24/7 availability for inquiries</strong>
+                </div>
+                <div class="result-item">
+                    <strong>Foundation for future automation</strong>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Why This Matters</h2>
+            <p style="font-size: 1.3rem; font-weight: 700;">This wasn't a "tool setup." It was a system design.</p>
+            <p>The academy now runs on infrastructure that:</p>
+            <ul>
+                <li>Saves time daily</li>
+                <li>Scales with growth</li>
+                <li>Looks professional to members</li>
+                <li>Separates operations from people's memory</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <h2>Built By Darrell Wells</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">AI Systems Architect & Marketing Infrastructure Consultant</p>
+            <p><strong>Specializing in:</strong></p>
+            <p>Local business automation • AI-powered reception & operations • CRM & internal tooling • Conversion-focused digital systems</p>
+        </div>
+    </footer>
+</body>
+</html>
